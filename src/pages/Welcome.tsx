@@ -154,7 +154,7 @@ export default function Welcome({ initialMode = "signup" }: { initialMode?: Mode
               </div>
               <h2 id="auth-title">Confirm your UCI email</h2>
               <p>
-                We sent a code to <b>{email.trim().toLowerCase()}</b>. Enter it here, or tap the button in the email. It can take a
+                We sent an 8-digit code to <b>{email.trim().toLowerCase()}</b>. Enter it here, or tap the button in the email. It can take a
                 minute, and sometimes lands in junk.
               </p>
               {resent && (
@@ -164,13 +164,13 @@ export default function Welcome({ initialMode = "signup" }: { initialMode?: Mode
               )}
               <form className="auth-form" onSubmit={confirm} noValidate>
                 <label className="field">
-                  <span>Confirmation code</span>
+                  <span>8-digit code</span>
                   <input
                     value={otp}
                     onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 10))}
                     inputMode="numeric"
                     autoComplete="one-time-code"
-                    placeholder="123456"
+                    placeholder="12345678"
                     className="code-input otp-input"
                     aria-label="Confirmation code"
                     autoFocus

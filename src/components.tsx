@@ -36,7 +36,7 @@ export function SiteHeader() {
             aria-label="Search items"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search projectors, tools, tents…"
+            placeholder="Search items"
           />
         </form>
 

@@ -309,7 +309,7 @@ type Store = {
   signUp: (input: { name: string; email: string; password: string; program: string }) => Promise<Result<{ needsConfirmation: boolean }>>;
   /** Logs in. `needsConfirmation` means the password was right but the email isn’t confirmed yet. */
   signIn: (email: string, password: string) => Promise<Result<{ needsConfirmation: boolean }>>;
-  /** Confirm a new account with the 6-digit code from the confirmation email (signs the person in). */
+  /** Confirm a new account with the code from the confirmation email (8 digits in our Supabase settings; 6–10 accepted). */
   verifyEmail: (email: string, code: string) => Promise<Result>;
   resendConfirmation: (email: string) => Promise<Result>;
   /** Confirms an email from the link in the confirmation email (lendr's /confirm page). */

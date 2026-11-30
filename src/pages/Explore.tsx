@@ -32,7 +32,7 @@ export default function Explore() {
             id="explore-search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search projectors, tools, tents…"
+            placeholder="Search projectors, tents…"
           />
         </label>
         <button className="filter-button" type="submit" aria-label="Search items">

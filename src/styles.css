@@ -5937,3 +5937,282 @@ ol.progress-list {
     width: 44px;
   }
 }
+
+/* ───────── Update 6: clearer item page ───────── */
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--slate);
+  font-size: 13px;
+}
+
+.detail-meta .bundle-tag {
+  margin-top: 0;
+}
+
+.detail-distance {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.detail-body > h1 {
+  margin: 10px 0 8px;
+}
+
+.detail-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.detail-price-row .price strong {
+  font-size: 26px;
+}
+
+.detail-price-row .was-price {
+  margin-left: 8px;
+  color: var(--faint);
+  font-size: 15px;
+}
+
+.save-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  color: #fff;
+  background: var(--green);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.price .save-pill {
+  margin-left: 10px;
+  padding-left: 9px;
+  border-left: 0;
+  vertical-align: 3px;
+}
+
+.detail-price-row .detail-rating {
+  margin: 0 0 0 auto;
+  gap: 4px;
+  padding: 5px 10px;
+  color: var(--navy);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.detail-rating svg {
+  color: var(--gold);
+}
+
+.detail-rating small {
+  color: var(--slate);
+  font-size: 12px;
+}
+
+.bundle-block {
+  margin-top: 20px;
+}
+
+.bundle-parts a {
+  grid-template-columns: auto 1fr auto auto;
+}
+
+.bundle-parts .part-price {
+  color: var(--slate);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bundle-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  color: var(--slate);
+  font-size: 13px;
+  background: #fff;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+}
+
+.bundle-total b {
+  color: var(--navy);
+}
+
+.bundle-total-save {
+  margin-left: auto;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.quick-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.quick-facts > div {
+  min-width: 0;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.quick-facts dt {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--slate);
+  font-size: 12px;
+}
+
+.quick-facts dt svg {
+  flex: none;
+  color: var(--blue);
+}
+
+.quick-facts dd {
+  margin: 3px 0 0;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+@media (max-width: 420px) {
+  .quick-facts {
+    grid-template-columns: 1fr;
+    gap: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  .quick-facts > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .quick-facts > div + div {
+    border-top: 1px solid var(--line);
+  }
+
+  .quick-facts dd {
+    margin: 0;
+    text-align: right;
+  }
+}
+
+.reviews-reveal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--navy);
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.reviews-reveal:hover {
+  background: var(--blue-pale);
+}
+
+.reviews-reveal span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reviews-reveal small {
+  color: var(--slate);
+  font-size: 12px;
+}
+
+/* Damage policy folds away; the summary still shows the coverage. */
+details.damage-policy > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+details.damage-policy > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.damage-policy > summary > svg:last-child {
+  flex: none;
+  margin-left: auto;
+  color: var(--slate);
+  transition: transform 0.15s;
+  transform: rotate(90deg);
+}
+
+details.damage-policy[open] > summary > svg:last-child {
+  transform: rotate(-90deg);
+}
+
+details.damage-policy ol {
+  margin-bottom: 4px;
+}
+
+.categories-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+/* Long placeholders end in "…" instead of being clipped mid-word. */
+.search-box input {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+/* Mid-size desktops (960–1199px): tighten the header so the search box keeps a usable width. */
+@media (min-width: 960px) {
+  .header-inner .header-search {
+    min-width: 170px;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1199px) {
+  .header-inner {
+    gap: 16px;
+    padding: 0 24px;
+  }
+
+  .header-nav a {
+    padding: 9px 10px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .list-button span {
+    display: none;
+  }
+
+  .list-button {
+    padding-inline: 11px;
+  }
+}

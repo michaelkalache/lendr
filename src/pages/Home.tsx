@@ -141,15 +141,17 @@ export default function Home() {
       <section className="home-section">
         <div className="section-title">
           <h2>Browse by category</h2>
-          <button
-            type="button"
-            className="text-link"
-            aria-expanded={allCategories}
-            aria-controls="home-categories"
-            onClick={() => setAllCategories((open) => !open)}
-          >
-            {allCategories ? "Show fewer" : `See all ${browse.length}`}
-          </button>
+          {!allCategories && (
+            <button
+              type="button"
+              className="text-link"
+              aria-expanded={false}
+              aria-controls="home-categories"
+              onClick={() => setAllCategories(true)}
+            >
+              See all {browse.length}
+            </button>
+          )}
         </div>
         <div id="home-categories" className={`categories ${allCategories ? "expanded" : "collapsed"}`}>
           {shownCategories.map((category, index) => (
@@ -173,6 +175,19 @@ export default function Home() {
             </button>
           )}
         </div>
+        {allCategories && (
+          <div className="categories-foot">
+            <button
+              type="button"
+              className="text-link"
+              aria-expanded={true}
+              aria-controls="home-categories"
+              onClick={() => setAllCategories(false)}
+            >
+              Show fewer
+            </button>
+          </div>
+        )}
       </section>
 
       <Link to="/list" className="lend-cta">

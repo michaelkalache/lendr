@@ -6216,3 +6216,657 @@ details.damage-policy ol {
     padding-inline: 11px;
   }
 }
+
+/* ───────── Update 7: Discover redesign ─────────
+   Full-bleed navy hero with the search as its centerpiece; big price cards and the Anteater
+   break over its bottom edge. Below: one slim attention strip, an open category rail,
+   then bands that alternate background and width (blue bundles, wide grid, gold lend band). */
+
+.home-page {
+  overflow-x: clip;
+}
+
+/* Hero */
+.home-hero {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  min-height: clamp(460px, 64vh, 660px);
+  padding: 56px 20px 96px;
+  color: #fff;
+  background: var(--navy);
+}
+
+.hero-ring {
+  position: absolute;
+  top: -180px;
+  right: -140px;
+  width: 520px;
+  height: 520px;
+  border: 64px solid #123a63;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.home-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 760px;
+  text-align: center;
+}
+
+.home-hello {
+  margin-bottom: 14px;
+  color: var(--gold-soft);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.home-hero h1 {
+  color: #fff;
+  font-size: clamp(38px, 6.4vw, 76px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.hero-search {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 76px;
+  margin-top: 36px;
+  padding: 0 10px 0 26px;
+  color: var(--slate);
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(3, 12, 26, 0.45);
+}
+
+.hero-search svg {
+  flex: none;
+}
+
+.hero-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  color: var(--navy);
+  background: none;
+  border: 0;
+  outline: none;
+  font: 600 21px/1.2 "DM Sans", system-ui, sans-serif;
+  text-overflow: ellipsis;
+}
+
+.hero-search input::placeholder {
+  color: #7d8b98;
+  font-weight: 500;
+}
+
+.hero-search button {
+  flex: none;
+  height: 56px;
+  padding: 0 28px;
+  color: var(--navy);
+  background: var(--gold);
+  border: 0;
+  border-radius: 16px;
+  font: 800 17px Manrope, system-ui, sans-serif;
+}
+
+.hero-search button:hover {
+  background: var(--gold-soft);
+}
+
+.hero-search:focus-within {
+  box-shadow: 0 0 0 4px var(--gold), 0 24px 60px rgba(3, 12, 26, 0.45);
+}
+
+.hero-picks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.hero-picks button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 10px 13px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hero-picks button svg {
+  stroke: var(--gold-soft);
+}
+
+@media (hover: hover) {
+  .hero-picks button:hover {
+    color: var(--navy);
+    background: #fff;
+    border-color: #fff;
+  }
+
+  .hero-picks button:hover svg {
+    stroke: var(--blue);
+  }
+}
+
+/* Floating price cards + Anteater: they sit on the hero's edges and spill below it. */
+.hero-cards {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-price-card {
+  position: absolute;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  align-items: center;
+  width: 228px;
+  padding: 16px 18px;
+  color: var(--navy);
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 22px 48px rgba(3, 12, 26, 0.32);
+}
+
+.hero-price-icon {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  background: var(--blue-soft);
+  border-radius: 16px;
+}
+
+.hero-price-name {
+  color: var(--slate);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero-price {
+  color: var(--slate);
+  font-size: 15px;
+}
+
+.hero-price b {
+  color: var(--navy);
+  font: 800 30px/1.1 Manrope, system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.hero-card-a {
+  top: 64px;
+  left: max(20px, calc(50% - 650px));
+  transform: rotate(-7deg);
+}
+
+.hero-card-b {
+  bottom: -58px;
+  left: max(40px, calc(50% - 560px));
+  background: var(--gold);
+  transform: rotate(4deg);
+}
+
+.hero-card-b .hero-price-icon {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.hero-card-b .hero-price-name,
+.hero-card-b .hero-price {
+  color: var(--navy);
+}
+
+.hero-card-c {
+  top: 118px;
+  right: max(20px, calc(50% - 650px));
+  transform: rotate(6deg);
+}
+
+.home-hero-anteater {
+  position: absolute;
+  z-index: 3;
+  right: max(16px, calc(50% - 640px));
+  bottom: -84px;
+  width: clamp(200px, 30vw, 430px);
+  filter: drop-shadow(0 18px 26px rgba(3, 12, 26, 0.35));
+  pointer-events: none;
+}
+
+/* Room below the hero for what spills over it. */
+.home-after-hero {
+  position: relative;
+  z-index: 1;
+  padding-top: 92px;
+}
+
+/* Medium screens: side cards would crowd the search. */
+@media (max-width: 1179px) {
+  .hero-card-a,
+  .hero-card-c {
+    display: none;
+  }
+}
+
+@media (max-width: 719px) {
+  .home-hero {
+    min-height: 0;
+    padding: 32px 20px 92px;
+  }
+
+
+  .home-hero-inner {
+    align-items: stretch;
+    text-align: left;
+  }
+
+  .home-hello {
+    margin-bottom: 10px;
+  }
+
+  .hero-search {
+    height: 62px;
+    margin-top: 26px;
+    padding: 0 7px 0 18px;
+    border-radius: 18px;
+  }
+
+  .hero-search input {
+    font-size: 17px;
+  }
+
+  .hero-search button {
+    height: 48px;
+    padding: 0 16px;
+    border-radius: 13px;
+    font-size: 15px;
+  }
+
+  .hero-picks {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin: 16px -20px 0;
+    padding: 0 20px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .hero-picks::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-picks button {
+    flex: none;
+    font-size: 14px;
+  }
+
+  .hero-price-card {
+    width: 176px;
+    padding: 12px 14px;
+    column-gap: 10px;
+    border-radius: 18px;
+  }
+
+  .hero-price-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+  }
+
+  .hero-price b {
+    font-size: 24px;
+  }
+
+  .hero-card-b {
+    bottom: -44px;
+    left: 18px;
+  }
+
+  .home-hero-anteater {
+    right: 6px;
+    bottom: -52px;
+    width: 172px;
+  }
+
+  .hero-ring {
+    top: -150px;
+    right: -170px;
+    width: 340px;
+    height: 340px;
+    border-width: 44px;
+  }
+
+  .home-after-hero {
+    padding-top: 72px;
+  }
+}
+
+/* One slim strip for things that need attention */
+.attention-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 28px;
+  padding: 8px 8px 8px 16px;
+  background: var(--gold-pale);
+  border-left: 4px solid var(--gold);
+  border-radius: 4px 12px 12px 4px;
+}
+
+.attention-strip ul {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attention-strip li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  font-size: 14px;
+}
+
+.attention-strip li + li {
+  border-top: 1px solid var(--gold-border);
+}
+
+.attention-strip li img {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.attention-strip li > svg {
+  flex: none;
+  width: 28px;
+  color: var(--amber);
+}
+
+.attention-strip li span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--navy);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attention-strip li a,
+.attention-strip li button {
+  flex: none;
+  padding: 4px 6px;
+  color: var(--blue);
+  background: none;
+  border: 0;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.attention-strip li a:hover,
+.attention-strip li button:hover {
+  text-decoration: underline;
+}
+
+.strip-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--slate);
+  background: none;
+  border: 0;
+  border-radius: 10px;
+}
+
+.strip-close:hover {
+  color: var(--navy);
+  background: rgba(12, 35, 64, 0.06);
+}
+
+/* Open category rail: icons and labels, no tiles; scrolls sideways */
+.category-rail-section .section-title h2,
+.nearby .section-title h2 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.category-rail {
+  display: flex;
+  gap: 6px;
+  margin: 0 -20px;
+  padding: 4px 20px 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 48px), transparent 100%);
+}
+
+.rail-item {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 96px;
+  padding: 6px 4px 8px;
+  color: var(--navy);
+  background: none;
+  border: 0;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  scroll-snap-align: start;
+}
+
+.rail-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  color: var(--blue);
+  border: 2px solid var(--blue-border);
+  border-radius: 50%;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+@media (hover: hover) {
+  .rail-item:hover .rail-icon {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .rail-item:hover .rail-icon svg {
+    stroke: var(--navy);
+  }
+}
+
+.rail-item:active .rail-icon {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.rail-item:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@media (min-width: 960px) {
+  .category-rail {
+    margin: 0;
+    padding: 4px 0 12px;
+  }
+}
+
+/* Bands: full-width backgrounds that break the single-column rhythm */
+.band {
+  margin-top: 56px;
+  padding: 56px 0;
+}
+
+.band h2 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.band-blue {
+  background: #e3eef7;
+}
+
+.band-split {
+  display: grid;
+  gap: 24px;
+}
+
+.band-copy p {
+  max-width: 34ch;
+  margin-top: 12px;
+  color: #3e5368;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.band-copy .band-note {
+  margin-top: 10px;
+  color: var(--slate);
+  font-size: 14px;
+}
+
+@media (min-width: 900px) {
+  .band-split {
+    grid-template-columns: minmax(240px, 320px) 1fr;
+    align-items: center;
+    gap: 48px;
+  }
+}
+
+.container-wide {
+  max-width: 1320px;
+}
+
+.nearby {
+  margin-top: 56px;
+}
+
+.band-gold {
+  color: var(--navy);
+  background: var(--gold);
+}
+
+.band-lend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+}
+
+.band-lend p {
+  margin-top: 10px;
+  font-size: 17px;
+}
+
+.band-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 58px;
+  padding: 0 26px;
+  color: #fff;
+  background: var(--navy);
+  border-radius: 16px;
+  font: 800 17px Manrope, system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.band-button:hover {
+  background: var(--navy-deep);
+}
+
+/* The gold band is the last thing on the page: no gap before the bottom bar / page end. */
+.home-page > .band-gold:last-child {
+  margin-bottom: calc(-1 * (var(--nav-h) + var(--safe-bottom) + 32px));
+  padding-bottom: calc(56px + var(--nav-h) + var(--safe-bottom));
+}
+
+@media (min-width: 960px) {
+  .home-page > .band-gold:last-child {
+    margin-bottom: -72px;
+    padding-bottom: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-icon {
+    transition: none;
+  }
+}
+
+.band-cards {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 300px));
+}
+
+@media (max-width: 719px) {
+  .band-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 719px) {
+  .attention-strip li {
+    padding: 4px 0;
+  }
+
+  .attention-strip li span {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 719px) {
+  .attention-strip li {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .attention-strip li span {
+    flex: 1 1 calc(100% - 40px);
+  }
+
+  .attention-strip li a,
+  .attention-strip li button {
+    margin-left: 32px;
+    padding-left: 0;
+  }
+}

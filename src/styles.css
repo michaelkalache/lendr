@@ -7187,3 +7187,252 @@ details.damage-policy ol {
     height: 60px;
   }
 }
+
+/* ───────── Update 9: bundles row ─────────
+   Heading on top, then a full-width row that starts on the content edge and runs off the right
+   side; cards are sized so 2.5 show on desktop (about 1.15 on phones). */
+.bundles-band {
+  margin-top: 56px;
+  padding: 52px 0 40px;
+  background: #e3eef7;
+}
+
+.bundles-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 22px;
+}
+
+.bundles-head h2 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.bundles-head p {
+  max-width: 52ch;
+  margin-top: 8px;
+  color: #3e5368;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.bundles-nav {
+  display: none;
+  gap: 8px;
+}
+
+.bundles-nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--navy);
+  background: #fff;
+  border: 1px solid var(--blue-border);
+  border-radius: 50%;
+}
+
+.bundles-nav button:first-child svg {
+  transform: rotate(180deg);
+}
+
+.bundles-nav button:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+@media (min-width: 960px) {
+  .bundles-nav {
+    display: flex;
+  }
+}
+
+.bundle-row {
+  --row-left: max(20px, calc((100% - 1120px) / 2));
+  display: grid;
+  grid-auto-columns: calc((100% - 12px) / 1.15);
+  grid-auto-flow: column;
+  gap: 20px;
+  padding: 6px 20px 22px var(--row-left);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-left: var(--row-left);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blue-border) transparent;
+}
+
+@media (min-width: 640px) {
+  .bundle-row {
+    grid-auto-columns: calc((100% - 20px) / 1.8);
+  }
+}
+
+@media (min-width: 960px) {
+  .bundle-row {
+    grid-auto-columns: calc((100% - 20px) / 2.5);
+  }
+}
+
+.bundle-card {
+  position: relative;
+  scroll-snap-align: start;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 1px 0 rgba(12, 35, 64, 0.04), 0 18px 36px -18px rgba(12, 35, 64, 0.35);
+}
+
+.bundle-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bundle-card-link:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+  border-radius: 24px;
+}
+
+/* The fan: each item as a little framed photo with its name, overlapping its neighbours. */
+.bundle-fan {
+  position: relative;
+  aspect-ratio: 16 / 9.2;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 120%, #d3e4f2 0 45%, transparent 46%),
+    var(--blue-pale);
+}
+
+.fan-item {
+  position: absolute;
+  top: calc(10% + var(--lift) * 5%);
+  left: calc(50% - 15% + var(--off) * 27%);
+  width: 30%;
+  margin: 0;
+  padding: 6px 6px 0;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 14px 26px -10px rgba(12, 35, 64, 0.45);
+  rotate: calc(var(--off) * 7deg);
+  transition: translate 0.2s ease;
+}
+
+.fan-item img,
+.fan-icon {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--blue-soft);
+  border-radius: 11px;
+}
+
+.fan-icon {
+  display: grid;
+  place-items: center;
+  color: var(--blue);
+}
+
+.fan-icon svg {
+  width: 42%;
+  height: auto;
+}
+
+.fan-item figcaption {
+  overflow: hidden;
+  padding: 7px 4px 8px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .bundle-card-link:hover .fan-item {
+    translate: calc(var(--off) * 10px) -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fan-item {
+    transition: none;
+  }
+}
+
+.bundle-card-body {
+  padding: 16px 20px 18px;
+}
+
+.bundle-card-body h3 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.bundle-card-parts {
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bundle-card-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 10px;
+  color: var(--slate);
+  font-size: 15px;
+}
+
+.bundle-card-price b {
+  color: var(--navy);
+  font: 800 24px/1 Manrope, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.bundle-card-price s {
+  color: var(--faint);
+}
+
+.bundle-card-meta {
+  margin-top: 12px;
+  padding-top: 11px;
+  overflow: hidden;
+  color: var(--slate);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-top: 1px solid var(--line);
+}
+
+.bundle-fav {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 20;
+}
+
+@media (max-width: 639px) {
+  .fan-item figcaption {
+    font-size: 12px;
+    padding: 5px 3px 6px;
+  }
+
+  .bundle-card-body h3 {
+    font-size: 19px;
+  }
+}

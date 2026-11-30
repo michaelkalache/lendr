@@ -36,6 +36,8 @@ export type Item = {
   sample?: boolean;
   /** For bundles: ids of the items included. */
   bundle?: string[];
+  /** Short name used when this item is shown inside a bundle ("Projector"). Defaults to the title. */
+  short?: string;
   /** Set when the listing is hidden pending review (only its owner still sees it). */
   hiddenAt?: string;
 };
@@ -64,6 +66,7 @@ export const sampleOwners: Record<string, Owner> = {
 const rawSamples: Omit<Item, "sample">[] = [
   {
     id: "epson-mini-projector",
+    short: "Projector",
     title: "Epson Mini Projector",
     category: "Projectors",
     price: 8,
@@ -76,6 +79,7 @@ const rawSamples: Omit<Item, "sample">[] = [
   },
   {
     id: "projector-and-screen",
+    short: "Projector + screen",
     title: "Projector + 80″ Screen",
     category: "Projectors",
     price: 12,
@@ -88,6 +92,7 @@ const rawSamples: Omit<Item, "sample">[] = [
   },
   {
     id: "cordless-drill",
+    short: "Drill",
     title: "20V Cordless Drill",
     category: "Tools",
     price: 5,
@@ -112,6 +117,7 @@ const rawSamples: Omit<Item, "sample">[] = [
   },
   {
     id: "two-person-tent",
+    short: "Tent",
     title: "2-Person Tent",
     category: "Outdoors",
     price: 6,
@@ -138,6 +144,7 @@ const rawSamples: Omit<Item, "sample">[] = [
   // category illustration so nothing pretends to be a real item photo.
   {
     id: "sample-portable-screen",
+    short: "Screen",
     title: "Portable 60″ Screen",
     category: "Projectors",
     price: 4,
@@ -150,6 +157,7 @@ const rawSamples: Omit<Item, "sample">[] = [
   },
   {
     id: "sample-bluetooth-speaker",
+    short: "Speaker",
     title: "Bluetooth Party Speaker",
     category: "Audio",
     price: 5,
@@ -162,6 +170,7 @@ const rawSamples: Omit<Item, "sample">[] = [
   },
   {
     id: "sample-camp-stove",
+    short: "Stove",
     title: "Backpacking Stove Kit",
     category: "Outdoors",
     price: 4,
@@ -174,6 +183,7 @@ const rawSamples: Omit<Item, "sample">[] = [
   },
   {
     id: "sample-headlamps",
+    short: "Headlamps",
     title: "Headlamp 2-Pack",
     category: "Outdoors",
     price: 2,
@@ -186,6 +196,7 @@ const rawSamples: Omit<Item, "sample">[] = [
   },
   {
     id: "sample-clicker",
+    short: "Clicker",
     title: "Presentation Clicker",
     category: "Electronics",
     price: 2,
@@ -195,6 +206,19 @@ const rawSamples: Omit<Item, "sample">[] = [
     alt: "Sample listing: presentation clicker",
     description: "Wireless slide clicker with laser pointer. USB receiver works with Mac and Windows.",
     coverage: 35,
+  },
+  {
+    id: "sample-laser-level",
+    short: "Laser level",
+    title: "Laser Level + Tape",
+    category: "Tools",
+    price: 3,
+    ownerId: "alex",
+    distance: "0.7 mi",
+    photo: "",
+    alt: "Sample listing: laser level and tape measure",
+    description: "Self-leveling cross-line laser and a 25 ft tape. Hang shelves and posters straight the first time.",
+    coverage: 90,
   },
   // Sample bundles: several items from one lender, borrowed together for less.
   {
@@ -222,6 +246,32 @@ const rawSamples: Omit<Item, "sample">[] = [
     description: "A two-night trip in one pickup: the 2-person tent, the backpacking stove kit, and two headlamps.",
     coverage: 340,
     bundle: ["two-person-tent", "sample-camp-stove", "sample-headlamps"],
+  },
+  {
+    id: "sample-presentation-bundle",
+    title: "Presentation Bundle",
+    category: "Projectors",
+    price: 12,
+    ownerId: "priya",
+    distance: "0.8 mi",
+    photo: "",
+    alt: "Sample bundle: projector with screen, and a clicker",
+    description: "For a club pitch or a class presentation: the projector with its 80″ screen, plus a wireless clicker.",
+    coverage: 455,
+    bundle: ["projector-and-screen", "sample-clicker"],
+  },
+  {
+    id: "sample-fix-it-bundle",
+    title: "Dorm Fix-it Bundle",
+    category: "Tools",
+    price: 6,
+    ownerId: "alex",
+    distance: "0.7 mi",
+    photo: "",
+    alt: "Sample bundle: cordless drill and laser level",
+    description: "Move-in day in one pickup: the 20V cordless drill with bits, and a laser level with tape measure.",
+    coverage: 250,
+    bundle: ["cordless-drill", "sample-laser-level"],
   },
 ];
 
@@ -260,6 +310,9 @@ export function photoSrc(item: Item) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#eaf3f9"/><circle cx="330" cy="40" r="70" fill="none" stroke="#ffcf55" stroke-width="22" opacity=".5"/>${categorySvg(item.category, { size: 104, x: 148, y: 98, stroke: 1.6 })}</svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
+
+/** An item's short name for bundle cards: "Projector", "Screen". */
+export const shortName = (item: Item) => item.short ?? item.title;
 
 export const firstName = (name: string) => name.trim().split(/\s+/)[0] || name;
 export const initials = (name: string) =>

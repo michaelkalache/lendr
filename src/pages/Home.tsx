@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { categoriesForBrowsing, type Category } from "../categories";
-import { Anteater, CategoryIcon, GridPicker, ItemCard, useGridClass } from "../components";
+import { Anteater, BundleCard, CategoryIcon, GridPicker, ItemCard, useGridClass } from "../components";
 import { firstName, photoSrc } from "../data";
 import { formatRange } from "../dates";
 import { Icon } from "../Icon";
@@ -41,6 +41,14 @@ export default function Home() {
   const { requests, incoming, allItems, findItem, ownerOf, person, me, myListings, hasRecoveryCode, makeRecoveryCode, reviewForRequest } =
     useStore();
   const gridClass = useGridClass();
+  const bundleRow = useRef<HTMLDivElement>(null);
+  const scrollBundles = (direction: 1 | -1) => {
+    const row = bundleRow.current;
+    const card = row?.querySelector<HTMLElement>(".bundle-card");
+    if (!row || !card) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollBy({ left: direction * (card.offsetWidth + 20), behavior: reduce ? "auto" : "smooth" });
+  };
   const bundles = allItems.filter((item) => item.bundle);
   const singles = allItems.filter((item) => !item.bundle);
   const pending = requests.find((request) => displayStatus(request) === "pending");
@@ -229,18 +237,25 @@ export default function Home() {
       </div>
 
       {bundles.length > 0 && (
-        <section className="band band-blue" aria-labelledby="bundles-title">
-          <div className="container band-split">
-            <div className="band-copy">
+        <section className="bundles-band" aria-labelledby="bundles-title">
+          <div className="container bundles-head">
+            <div>
               <h2 id="bundles-title">Bundles</h2>
-              <p>Borrow a whole set from one lender, pick it up in one trip, and pay less than borrowing each piece.</p>
-              <p className="band-note">Sample bundles for now</p>
+              <p>A whole set from one lender: one pickup, and less than borrowing each piece.</p>
             </div>
-            <div className="band-cards item-grid">
-              {bundles.map((item) => (
-                <ItemCard key={item.id} item={item} />
-              ))}
+            <div className="bundles-nav">
+              <button type="button" aria-label="Scroll bundles back" onClick={() => scrollBundles(-1)}>
+                <Icon name="chevron" size={20} />
+              </button>
+              <button type="button" aria-label="Scroll bundles forward" onClick={() => scrollBundles(1)}>
+                <Icon name="chevron" size={20} />
+              </button>
             </div>
+          </div>
+          <div className="bundle-row" ref={bundleRow}>
+            {bundles.map((item) => (
+              <BundleCard key={item.id} item={item} />
+            ))}
           </div>
         </section>
       )}

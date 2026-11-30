@@ -1,7 +1,7 @@
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { categoryInfo } from "./categories";
-import { bundleSavings, initials, photoSrc, type Item } from "./data";
+import { bundleSavings, initials, photoSrc, shortName, type Item } from "./data";
 import { Icon } from "./Icon";
 import { useStore } from "./store";
 
@@ -302,6 +302,69 @@ export function FavoriteButton({ itemId, className = "favorite" }: { itemId: str
     >
       <Icon name="heart" size={17} filled={saved} />
     </button>
+  );
+}
+
+/** Wide card for the Discover bundles row: the bundle's items fanned out with their names. */
+export function BundleCard({ item }: { item: Item }) {
+  const { findItem, ownerOf, itemRating, allItems } = useStore();
+  const parts = (item.bundle ?? []).map((id) => findItem(id)).filter((part): part is Item => Boolean(part));
+  const savings = bundleSavings(item, allItems);
+  const rating = itemRating(item.id);
+  const owner = ownerOf(item);
+  const meta = [
+    item.distance,
+    rating ? `★ ${rating.average.toFixed(1)} (${rating.count})` : null,
+    owner.name,
+    item.sample ? "Sample" : null,
+  ].filter(Boolean);
+  return (
+    <article className="bundle-card">
+      <Link to={`/items/${item.id}`} className="bundle-card-link">
+        <div className="bundle-fan" aria-hidden="true">
+          {parts.map((part, i) => {
+            const offset = i - (parts.length - 1) / 2;
+            return (
+              <figure
+                key={part.id}
+                className="fan-item"
+                style={
+                  {
+                    "--off": offset,
+                    "--lift": Math.abs(offset),
+                    zIndex: 10 - Math.round(Math.abs(offset) * 2),
+                  } as React.CSSProperties
+                }
+              >
+                {part.photo ? (
+                  <img src={part.photo} alt="" loading="lazy" />
+                ) : (
+                  <span className="fan-icon">
+                    <CategoryIcon name={part.category} size={44} />
+                  </span>
+                )}
+                <figcaption>{shortName(part)}</figcaption>
+              </figure>
+            );
+          })}
+        </div>
+        <div className="bundle-card-body">
+          <h3>{item.title}</h3>
+          <p className="bundle-card-parts">{parts.map(shortName).join(" · ")}</p>
+          <p className="bundle-card-price">
+            <b>${item.price}</b> / day
+            {savings.saves > 0 && (
+              <>
+                <s>${savings.separate}</s>
+                <span className="save-pill">Save {savings.percent}%</span>
+              </>
+            )}
+          </p>
+          <p className="bundle-card-meta">{meta.join(" · ")}</p>
+        </div>
+      </Link>
+      <FavoriteButton itemId={item.id} className="favorite bundle-fav" />
+    </article>
   );
 }
 

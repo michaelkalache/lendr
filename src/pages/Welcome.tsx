@@ -1,6 +1,7 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { Anteater, HeroArt, UciLogo } from "../components";
+import { Anteater, UciLogo } from "../components";
+import WelcomeScene from "../WelcomeScene";
 import { Icon } from "../Icon";
 import { useStore } from "../store";
 import { authLinkResult } from "../supabase";
@@ -39,6 +40,34 @@ export default function Welcome({ initialMode = "signup" }: { initialMode?: Mode
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
   }, [waitUntil]);
+
+  // Subtle parallax: the pointer position (-1…1) feeds --px/--py, which the scene layers use.
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mouse = window.matchMedia("(pointer: fine)").matches;
+    if (calm || !mouse) return;
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    const onMove = (event: PointerEvent) => {
+      x = (event.clientX / window.innerWidth) * 2 - 1;
+      y = (event.clientY / window.innerHeight) * 2 - 1;
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        root.style.setProperty("--px", x.toFixed(3));
+        root.style.setProperty("--py", y.toFixed(3));
+      });
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   const startWait = () => {
     setNow(Date.now());
@@ -105,7 +134,8 @@ export default function Welcome({ initialMode = "signup" }: { initialMode?: Mode
   };
 
   return (
-    <div className="welcome">
+    <div className="welcome welcome-3d" ref={rootRef}>
+      <WelcomeScene />
       <header className="welcome-top">
         <span className="brand-lockup">
           <UciLogo className="brand-logo" alt="UCI" />
@@ -113,7 +143,6 @@ export default function Welcome({ initialMode = "signup" }: { initialMode?: Mode
             lendr<span>.</span>
           </span>
         </span>
-        <Anteater className="phone-anteater" />
       </header>
 
       <div className="welcome-grid">
@@ -122,9 +151,9 @@ export default function Welcome({ initialMode = "signup" }: { initialMode?: Mode
             <Icon name="shield" size={15} /> UCI students only
           </div>
           <h1>
-            Borrow on campus.
+            Borrow on campus
             <br />
-            Keep creating.
+            from fellow <span className="gradient-text">Anteaters.</span>
           </h1>
           <p>
             Cameras, speakers, bikes, camping gear, and more from fellow Anteaters, a few dollars a day. Or lend what you aren’t using.
@@ -143,8 +172,9 @@ export default function Welcome({ initialMode = "signup" }: { initialMode?: Mode
           <Link to="/help" className="text-link welcome-help">
             How lendr works →
           </Link>
-          <HeroArt />
         </section>
+
+        <Anteater className="welcome-anteater" />
 
         <section className="auth-card" aria-labelledby="auth-title">
           {checkEmail ? (

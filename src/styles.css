@@ -7550,3 +7550,488 @@ details.damage-policy ol {
 .bundles-head p {
   max-width: 64ch;
 }
+
+/* ───────── Update 11: 3D sign-up scene ─────────
+   Layers, back to front: navy, blurred glows, a tilted grid of item cards that fades into the
+   distance, drifting glass icons, the Anteater, then the headline and a frosted form.
+   Load order: cards fly in, headline fades up, form slides in. --px/--py (−1…1) drive parallax. */
+.welcome-3d {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 70% 10%, #123a63 0%, var(--navy) 45%, #061528 100%);
+}
+
+.welcome-3d .welcome-top,
+.welcome-3d .welcome-grid {
+  position: relative;
+  z-index: 2;
+}
+
+/* Scene container */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  transition: translate 0.4s ease-out;
+}
+
+.layer-far {
+  translate: calc(var(--px) * -12px) calc(var(--py) * -10px);
+}
+
+.layer-mid {
+  translate: calc(var(--px) * -26px) calc(var(--py) * -20px);
+}
+
+/* Soft glows */
+.scene-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  animation: blob-drift 18s ease-in-out infinite alternate;
+}
+
+.blob-gold {
+  top: -12%;
+  right: -6%;
+  width: 46vmax;
+  height: 46vmax;
+  background: #ffb81c;
+  opacity: 0.32;
+}
+
+.blob-blue {
+  bottom: -20%;
+  left: -12%;
+  width: 52vmax;
+  height: 52vmax;
+  background: #0064a4;
+  animation-duration: 22s;
+}
+
+.blob-sky {
+  top: 30%;
+  left: 38%;
+  width: 26vmax;
+  height: 26vmax;
+  background: #4a8fd1;
+  opacity: 0.28;
+  animation-duration: 26s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes blob-drift {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 6vmax -4vmax;
+  }
+}
+
+/* The tilted card grid */
+.layer-far {
+  perspective: 1500px;
+  perspective-origin: 30% 20%;
+  mask-image: radial-gradient(ellipse 70% 75% at 40% 62%, #000 30%, transparent 78%);
+}
+
+.scene-grid {
+  position: absolute;
+  top: 50%;
+  left: 42%;
+  display: grid;
+  grid-template-columns: repeat(7, 168px);
+  gap: 22px;
+  transform: translate(-50%, -46%) rotateX(56deg) rotateZ(-34deg);
+  transform-style: preserve-3d;
+}
+
+.scene-card {
+  --o: 0.75;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  height: 92px;
+  padding: 14px;
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 18px 30px -16px rgba(0, 0, 0, 0.6);
+  opacity: var(--o);
+  animation: card-fly 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 28ms);
+}
+
+.scene-card.bright {
+  --o: 0.95;
+  color: var(--navy);
+  background: #fff;
+  border-color: #fff;
+}
+
+.scene-card-icon {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: var(--gold-soft);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 13px;
+}
+
+.scene-card.bright .scene-card-icon {
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.scene-card b {
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scene-card-price {
+  justify-self: start;
+  padding: 2px 8px;
+  color: var(--navy);
+  background: var(--gold);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@keyframes card-fly {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -60px, 320px) rotateX(-25deg);
+  }
+
+  to {
+    opacity: var(--o);
+    transform: none;
+  }
+}
+
+/* Drifting glass icons */
+.floater {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  color: var(--gold-soft);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 20px 40px -18px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  animation:
+    floater-in 0.9s ease-out both,
+    floater-drift 11s ease-in-out infinite alternate;
+}
+
+.floater-a {
+  top: 14%;
+  left: 7%;
+  rotate: -12deg;
+  animation-delay: 0.6s, 0.6s;
+}
+
+.floater-b {
+  top: 9%;
+  left: 47%;
+  width: 54px;
+  height: 54px;
+  rotate: 10deg;
+  animation-delay: 0.75s, 0.75s;
+  animation-duration: 0.9s, 13s;
+}
+
+.floater-c {
+  bottom: 12%;
+  left: 30%;
+  rotate: 8deg;
+  animation-delay: 0.9s, 0.9s;
+  animation-duration: 0.9s, 12s;
+}
+
+.floater-d {
+  top: 58%;
+  right: 4%;
+  width: 56px;
+  height: 56px;
+  rotate: -6deg;
+  animation-delay: 1s, 1s;
+  animation-duration: 0.9s, 14s;
+}
+
+.floater-e {
+  top: 6%;
+  right: 30%;
+  width: 50px;
+  height: 50px;
+  rotate: 14deg;
+  animation-delay: 1.1s, 1.1s;
+  animation-duration: 0.9s, 10s;
+}
+
+.floater-ring {
+  position: absolute;
+  bottom: -60px;
+  right: 34%;
+  width: 220px;
+  height: 220px;
+  border: 26px solid rgba(255, 184, 28, 0.16);
+  border-radius: 50%;
+  animation: floater-drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes floater-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@keyframes floater-drift {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 14px -22px;
+  }
+}
+
+/* Headline: bigger, with a blue→gold gradient word */
+.welcome-3d .welcome-pitch h1 {
+  font-size: clamp(38px, 5.4vw, 68px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.gradient-text {
+  background: linear-gradient(95deg, #6cb6f0 0%, #9fd0f5 30%, #ffd86b 70%, #ffb81c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.welcome-3d .welcome-pitch > * {
+  animation: rise-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.welcome-3d .welcome-pitch > :nth-child(1) {
+  animation-delay: 0.45s;
+}
+
+.welcome-3d .welcome-pitch > :nth-child(2) {
+  animation-delay: 0.55s;
+}
+
+.welcome-3d .welcome-pitch > :nth-child(3) {
+  animation-delay: 0.68s;
+}
+
+.welcome-3d .welcome-pitch > :nth-child(n + 4) {
+  animation-delay: 0.8s;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+}
+
+/* The Anteater sits in the scene, partly behind the form */
+.welcome-anteater {
+  position: relative;
+  z-index: 0;
+  justify-self: end;
+  width: 168px;
+  margin: -4px 6px -46px 0;
+  filter: drop-shadow(0 22px 24px rgba(0, 0, 0, 0.5));
+  translate: calc(var(--px) * -40px) calc(var(--py) * -28px);
+  transition: translate 0.4s ease-out;
+  animation: anteater-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s both;
+}
+
+@keyframes anteater-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.92);
+  }
+}
+
+/* Frosted-glass form floating over the scene */
+.welcome-3d .auth-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 28px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 40px 90px -30px rgba(0, 0, 0, 0.75),
+    0 12px 30px -12px rgba(3, 12, 26, 0.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  animation: form-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.95s both;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .welcome-3d .auth-card {
+    background: rgba(255, 255, 255, 0.96);
+  }
+}
+
+@keyframes form-in {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+  }
+}
+
+@media (min-width: 960px) {
+  .welcome-3d {
+    background: radial-gradient(120% 90% at 70% 10%, #123a63 0%, var(--navy) 45%, #061528 100%);
+  }
+
+  .welcome-3d .welcome-grid {
+    min-height: calc(100vh - 110px);
+  }
+
+  .welcome-anteater {
+    position: absolute;
+    right: 400px;
+    bottom: 40px;
+    width: clamp(240px, 22vw, 330px);
+    margin: 0;
+  }
+
+  @keyframes form-in {
+    from {
+      opacity: 0;
+      translate: 48px 0;
+    }
+  }
+}
+
+@media (max-width: 959px) {
+  .scene-grid {
+    left: 50%;
+    top: 40%;
+    grid-template-columns: repeat(7, 130px);
+    gap: 16px;
+  }
+
+  .scene-card {
+    height: 76px;
+    padding: 10px;
+  }
+
+  .scene-card-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .floater {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+  }
+
+  .floater-c,
+  .floater-e {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-blob,
+  .scene-card,
+  .floater,
+  .floater-ring,
+  .welcome-3d .welcome-pitch > *,
+  .welcome-anteater,
+  .welcome-3d .auth-card {
+    animation: none;
+  }
+
+  .scene-layer,
+  .welcome-anteater {
+    transition: none;
+    translate: none;
+  }
+}
+
+.scene-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 24, 45, 0.94) 0%,
+    rgba(7, 24, 45, 0.86) 32%,
+    rgba(7, 24, 45, 0.35) 52%,
+    rgba(7, 24, 45, 0) 64%
+  );
+}
+
+.welcome-3d .auth-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(28px) saturate(1.5);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+}
+
+@media (max-width: 959px) {
+  .scene-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 24, 45, 0.92) 0%,
+      rgba(7, 24, 45, 0.84) 46%,
+      rgba(7, 24, 45, 0.35) 68%,
+      rgba(7, 24, 45, 0.15) 100%
+    );
+  }
+
+  .scene-grid {
+    top: 64%;
+  }
+}
+
+@media (max-width: 959px) {
+  .floater-a {
+    display: none;
+  }
+
+  .floater-b {
+    top: 11%;
+    left: auto;
+    right: 8%;
+  }
+
+  .welcome-3d .auth-card {
+    background: rgba(255, 255, 255, 0.94);
+  }
+}

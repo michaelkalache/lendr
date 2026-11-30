@@ -260,35 +260,6 @@ export function BackLink({ to, label }: { to: string; label: string }) {
 }
 
 /** Decorative hero illustration: three listing tiles stacked like cards on a table. */
-export function HeroArt({ compact = false }: { compact?: boolean }) {
-  return (
-    <div className={`hero-art ${compact ? "compact" : ""}`} aria-hidden="true">
-      <div className="hero-tile tile-a">
-        <span>
-          <CategoryIcon name="Projectors" size={28} />
-        </span>
-        <b>$8</b>
-        <small>/ day</small>
-      </div>
-      <div className="hero-tile tile-b">
-        <span>
-          <CategoryIcon name="Outdoors" size={28} />
-        </span>
-        <b>$6</b>
-        <small>/ day</small>
-      </div>
-      <div className="hero-tile tile-c">
-        <span>
-          <CategoryIcon name="Tools" size={28} />
-        </span>
-        <b>$5</b>
-        <small>/ day</small>
-      </div>
-      <Anteater className="hero-anteater" />
-    </div>
-  );
-}
-
 export function FavoriteButton({ itemId, className = "favorite" }: { itemId: string; className?: string }) {
   const { favorites, toggleFavorite } = useStore();
   const saved = favorites.includes(itemId);

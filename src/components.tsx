@@ -1,6 +1,6 @@
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { categoryInfo } from "./categories";
+import { categoryInfo, itemIconMarkup } from "./categories";
 import { bundleSavings, initials, photoSrc, shortName, type Item } from "./data";
 import { Icon } from "./Icon";
 import { useStore } from "./store";
@@ -340,7 +340,15 @@ export function BundleCard({ item }: { item: Item }) {
                   <img src={part.photo} alt="" loading="lazy" />
                 ) : (
                   <span className="fan-icon">
-                    <CategoryIcon name={part.category} size={44} />
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.8}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      dangerouslySetInnerHTML={{ __html: itemIconMarkup(part) }}
+                    />
                   </span>
                 )}
                 <figcaption>{shortName(part)}</figcaption>

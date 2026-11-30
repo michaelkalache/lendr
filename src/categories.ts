@@ -131,9 +131,24 @@ export const isCategory = (value: string | null | undefined): value is Category 
 
 export const categoryInfo = (name: string | null | undefined) => byName.get(name as Category) ?? byName.get("Other")!;
 
+/** Icons for specific items, so items in the same category look different (stove vs headlamps). */
+export const ITEM_ICONS = {
+  stove: '<path d="M7 21h10M9 21v-5h6v5M5 16h14"/><path d="M12 13c-1.9 0-3-1.4-3-3 0-2.2 3-3.5 3-6.5 0 0 3 2.6 3 6.5 0 1.6-1.1 3-3 3Z"/>',
+  headlamp: '<path d="M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8"/>',
+  screen: '<path d="M3 4h18"/><rect x="4" y="4" width="16" height="11" rx="1"/><path d="M12 15v4M8 21l4-2 4 2"/>',
+  clicker: '<rect x="8" y="2.5" width="8" height="19" rx="4"/><circle cx="12" cy="8" r="1.6"/><path d="M10.5 13.5h3M10.5 16.5h3"/>',
+  level: '<rect x="2.5" y="8.5" width="19" height="7" rx="2"/><circle cx="12" cy="12" r="1.6"/><path d="M6 12h2.5M15.5 12H18M12 3v3M12 18v3"/>',
+} as const;
+
+export type ItemIconName = keyof typeof ITEM_ICONS;
+
+/** The icon markup for an item: its own icon if it has one, otherwise its category's. */
+export const itemIconMarkup = (item: { icon?: ItemIconName; category: string }) =>
+  item.icon ? ITEM_ICONS[item.icon] : categoryInfo(item.category).icon;
+
 /** A category's icon as a standalone SVG string (for the placeholder art in data URLs). */
-export function categorySvg(name: string, { size = 24, color = "#0064a4", x = 0, y = 0, stroke = 2 } = {}) {
-  return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round">${categoryInfo(name).icon}</svg>`;
+export function categorySvg(name: string, { size = 24, color = "#0064a4", x = 0, y = 0, stroke = 2, markup = "" } = {}) {
+  return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round">${markup || categoryInfo(name).icon}</svg>`;
 }
 
 /** Which category a search jumps to, if any: an exact name, or a keyword at the start of a word. */

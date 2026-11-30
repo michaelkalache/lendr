@@ -7436,3 +7436,117 @@ details.damage-policy ol {
     font-size: 19px;
   }
 }
+
+/* ───────── Update 10: bundles row sized in px and kept in the content column ─────────
+   Cards are a fixed 340px. The row starts on the column's left edge; past the column's right
+   edge it may bleed at most 160px toward the screen edge, fading out, so at any zoom level it
+   stays in scale with Browse by category and Available near you. */
+.bundles-band {
+  padding: 48px 0 36px;
+}
+
+.bundles-head {
+  margin-bottom: 20px;
+}
+
+.bundle-row {
+  --bleed: min(160px, max(20px, calc((100vw - 1120px) / 2)));
+  grid-auto-columns: 340px;
+  gap: 20px;
+  margin-right: calc(-1 * var(--bleed));
+  padding: 6px var(--bleed) 24px 0;
+  scroll-padding-left: 0;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent);
+}
+
+.bundle-row::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .bundle-row {
+    grid-auto-columns: 340px;
+  }
+}
+
+@media (min-width: 960px) {
+  .bundle-row {
+    grid-auto-columns: 340px;
+  }
+}
+
+@media (max-width: 419px) {
+  .bundle-row {
+    grid-auto-columns: 300px;
+    gap: 14px;
+  }
+}
+
+/* Image area is about 55% of the card: a fixed 196px stage over a ~160px body. */
+.bundle-fan {
+  height: 196px;
+  aspect-ratio: auto;
+  background: var(--blue-pale);
+}
+
+.fan-item {
+  top: calc(26px + var(--lift) * 10px);
+  left: calc(50% - 52px + var(--off) * 96px);
+  width: 104px;
+  padding: 5px 5px 0;
+  border-radius: 14px;
+}
+
+.fan-item img,
+.fan-icon {
+  border-radius: 10px;
+}
+
+.fan-item figcaption {
+  padding: 6px 3px 7px;
+  font-size: 12px;
+}
+
+.bundle-card-body {
+  padding: 14px 18px 16px;
+}
+
+.bundle-card-body h3 {
+  font-size: 19px;
+}
+
+.bundle-card-price {
+  margin-top: 8px;
+}
+
+.bundle-card-price b {
+  font-size: 22px;
+}
+
+.bundle-card-meta {
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+@media (max-width: 419px) {
+  .bundle-fan {
+    height: 176px;
+  }
+
+  .fan-item {
+    top: calc(22px + var(--lift) * 9px);
+    left: calc(50% - 46px + var(--off) * 86px);
+    width: 92px;
+  }
+}
+
+@media (max-width: 719px) {
+  .bundle-row {
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+}
+
+.bundles-head p {
+  max-width: 64ch;
+}

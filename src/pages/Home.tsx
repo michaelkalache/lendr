@@ -238,29 +238,31 @@ export default function Home() {
 
       {bundles.length > 0 && (
         <section className="bundles-band" aria-labelledby="bundles-title">
-          <div className="container bundles-head">
-            <div>
-              <h2 id="bundles-title">Bundles</h2>
-              <p>A whole set from one lender: one pickup, and less than borrowing each piece.</p>
+          <div className="container">
+            <div className="bundles-head">
+              <div>
+                <h2 id="bundles-title">Bundles</h2>
+                <p>A whole set from one lender: one pickup, and less than borrowing each piece.</p>
+              </div>
+              <div className="bundles-nav">
+                <button type="button" aria-label="Scroll bundles back" onClick={() => scrollBundles(-1)}>
+                  <Icon name="chevron" size={20} />
+                </button>
+                <button type="button" aria-label="Scroll bundles forward" onClick={() => scrollBundles(1)}>
+                  <Icon name="chevron" size={20} />
+                </button>
+              </div>
             </div>
-            <div className="bundles-nav">
-              <button type="button" aria-label="Scroll bundles back" onClick={() => scrollBundles(-1)}>
-                <Icon name="chevron" size={20} />
-              </button>
-              <button type="button" aria-label="Scroll bundles forward" onClick={() => scrollBundles(1)}>
-                <Icon name="chevron" size={20} />
-              </button>
+            <div className="bundle-row" ref={bundleRow}>
+              {bundles.map((item) => (
+                <BundleCard key={item.id} item={item} />
+              ))}
             </div>
-          </div>
-          <div className="bundle-row" ref={bundleRow}>
-            {bundles.map((item) => (
-              <BundleCard key={item.id} item={item} />
-            ))}
           </div>
         </section>
       )}
 
-      <section className="container container-wide home-section nearby" aria-labelledby="nearby-title">
+      <section className="container home-section nearby" aria-labelledby="nearby-title">
         <div className="section-title">
           <div>
             <h2 id="nearby-title">Available near you</h2>

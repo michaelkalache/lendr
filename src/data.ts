@@ -1,4 +1,4 @@
-import { categoryInfo, categorySvg, matchCategory, type Category } from "./categories";
+import { categoryInfo, categorySvg, itemIconMarkup, matchCategory, type Category, type ItemIconName } from "./categories";
 import { spotName } from "./spots";
 
 export type { Category } from "./categories";
@@ -38,6 +38,8 @@ export type Item = {
   bundle?: string[];
   /** Short name used when this item is shown inside a bundle ("Projector"). Defaults to the title. */
   short?: string;
+  /** Item-specific icon for placeholder art; defaults to the category icon. */
+  icon?: ItemIconName;
   /** Set when the listing is hidden pending review (only its owner still sees it). */
   hiddenAt?: string;
 };
@@ -144,6 +146,7 @@ const rawSamples: Omit<Item, "sample">[] = [
   // category illustration so nothing pretends to be a real item photo.
   {
     id: "sample-portable-screen",
+    icon: "screen",
     short: "Screen",
     title: "Portable 60″ Screen",
     category: "Projectors",
@@ -170,6 +173,7 @@ const rawSamples: Omit<Item, "sample">[] = [
   },
   {
     id: "sample-camp-stove",
+    icon: "stove",
     short: "Stove",
     title: "Backpacking Stove Kit",
     category: "Outdoors",
@@ -183,6 +187,7 @@ const rawSamples: Omit<Item, "sample">[] = [
   },
   {
     id: "sample-headlamps",
+    icon: "headlamp",
     short: "Headlamps",
     title: "Headlamp 2-Pack",
     category: "Outdoors",
@@ -196,6 +201,7 @@ const rawSamples: Omit<Item, "sample">[] = [
   },
   {
     id: "sample-clicker",
+    icon: "clicker",
     short: "Clicker",
     title: "Presentation Clicker",
     category: "Electronics",
@@ -209,6 +215,7 @@ const rawSamples: Omit<Item, "sample">[] = [
   },
   {
     id: "sample-laser-level",
+    icon: "level",
     short: "Laser level",
     title: "Laser Level + Tape",
     category: "Tools",
@@ -301,13 +308,13 @@ export function photoSrc(item: Item) {
       .map((part, i) => {
         const x = 70 + i * 95;
         const rot = [-8, 3, -3][i % 3];
-        return `<g transform="rotate(${rot} ${x + 45} 150)"><rect x="${x}" y="95" width="90" height="110" rx="16" fill="#fff" stroke="#c9dbe8" stroke-width="2"/>${categorySvg(part.category, { size: 46, x: x + 22, y: 127 })}</g>`;
+        return `<g transform="rotate(${rot} ${x + 45} 150)"><rect x="${x}" y="95" width="90" height="110" rx="16" fill="#fff" stroke="#c9dbe8" stroke-width="2"/>${categorySvg(part.category, { size: 46, x: x + 22, y: 127, markup: itemIconMarkup(part) })}</g>`;
       })
       .join("");
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#eaf3f9"/><circle cx="330" cy="40" r="70" fill="none" stroke="#ffcf55" stroke-width="22" opacity=".5"/>${tiles}</svg>`;
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#eaf3f9"/><circle cx="330" cy="40" r="70" fill="none" stroke="#ffcf55" stroke-width="22" opacity=".5"/>${categorySvg(item.category, { size: 104, x: 148, y: 98, stroke: 1.6 })}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#eaf3f9"/><circle cx="330" cy="40" r="70" fill="none" stroke="#ffcf55" stroke-width="22" opacity=".5"/>${categorySvg(item.category, { size: 104, x: 148, y: 98, stroke: 1.6, markup: itemIconMarkup(item) })}</svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
